@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Add `triangle_env()` as a collision-resistant helper for typed environment values when Illuminate is installed.
+
+### Fixed
+- Escape both the PHP executable and changed file path before shell syntax checks in the file monitor.
+- Declare nullable parameters explicitly to avoid PHP 8.4+ deprecations under strict error handlers.
+
 ## [9.0.0] - 2026-11-20
 
 ### Changed
