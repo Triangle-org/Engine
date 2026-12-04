@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.0.1] - 2026-12-04
+
 ### Added
 - Add `triangle_env()` as a collision-resistant helper for typed environment values when Illuminate is installed.
 

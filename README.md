@@ -2,7 +2,7 @@
 
 Triangle Engine is the HTTP and application runtime layer used by Triangle Framework projects. It provides request and response objects, configuration and execution context, application bootstrap helpers, and adapters around Localzet Server.
 
-The published `v9.0.0` release supports **PHP 8.1 or newer** and Localzet Server `^7.1`. Engine is not a standalone web server: Localzet Server provides the listener, event loop, protocol handling, and process lifecycle.
+The published `v9.0.1` release supports **PHP 8.1 or newer** and Localzet Server `^7.1`. Engine is not a standalone web server: Localzet Server provides the listener, event loop, protocol handling, and process lifecycle.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ The published `v9.0.0` release supports **PHP 8.1 or newer** and Localzet Server
 
 | Engine version | Server requirement | Status |
 | --- | --- | --- |
-| `v9.0.0` | `^7.1` | Stable release on Packagist |
+| `v9.0.1` | `^7.1` | Stable release on Packagist |
 | `v8.1.11` | `^4` | Previous major; incompatible with Server 7 |
 
 Install the stable release with Composer:
