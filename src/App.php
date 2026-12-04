@@ -75,11 +75,11 @@ abstract class App extends ServerAbstract
     public function __construct(
         string $requestClass,
         Logger $logger,
-        string $basePath = null,
-        string $appPath = null,
-        string $configPath = null,
-        string $publicPath = null,
-        string $runtimePath = null,
+        ?string $basePath = null,
+        ?string $appPath = null,
+        ?string $configPath = null,
+        ?string $publicPath = null,
+        ?string $runtimePath = null,
     )
     {
         static::$requestClass = $requestClass;

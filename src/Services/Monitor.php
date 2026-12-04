@@ -145,7 +145,7 @@ class Monitor
             // Проверка времени
             if ($lastMtime < $file->getMTime() && in_array($file->getExtension(), $this->extensions, true)) {
                 $var = 0;
-                exec('"' . PHP_BINARY . '" -l ' . $file, $out, $var);
+                exec(escapeshellarg(PHP_BINARY) . ' -l ' . escapeshellarg((string)$file), $out, $var);
                 $lastMtime = $file->getMTime();
 
                 if ($var) {

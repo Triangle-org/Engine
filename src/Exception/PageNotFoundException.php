@@ -39,13 +39,13 @@ class PageNotFoundException extends NotFoundException
     public function __construct(
         string    $message = '404 Not Found',
         int       $code = 404,
-        Throwable $throwable = null
+        ?Throwable $throwable = null
     )
     {
         parent::__construct($message, $code, $throwable);
     }
 
-    public function render(Request $request, bool $debug = null): ?Response
+    public function render(Request $request, ?bool $debug = null): ?Response
     {
         $debug = $debug === null ? config('app.debug') : $debug;
         $json = [

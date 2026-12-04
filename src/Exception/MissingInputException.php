@@ -36,13 +36,13 @@ class MissingInputException extends PageNotFoundException implements ExceptionIn
     public function __construct(
         string    $message = 'Missing input parameter :parameter',
         int       $code = 400,
-        Throwable $throwable = null
+        ?Throwable $throwable = null
     )
     {
         parent::__construct($message, $code, $throwable);
     }
 
-    public function render(Request $request, bool $debug = null): ?Response
+    public function render(Request $request, ?bool $debug = null): ?Response
     {
         $debug = $debug === null ? config('app.debug') : $debug;
         $json = [

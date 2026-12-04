@@ -37,7 +37,7 @@ class InputTypeException extends PageNotFoundException
     public function __construct(
         string    $message = 'Параметр ":parameter" должен быть :exceptType, а получен :actualType',
         int       $code = 400,
-        Throwable $throwable = null
+        ?Throwable $throwable = null
     )
     {
         parent::__construct($message, $code, $throwable);
