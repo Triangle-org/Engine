@@ -50,7 +50,7 @@ class BusinessException extends RuntimeException implements ExceptionInterface
      * @return Response|null Ответ, который следует отправить пользователю
      * @throws Throwable
      */
-    public function render(Request $request, bool $debug = null): ?Response
+    public function render(Request $request, ?bool $debug = null): ?Response
     {
         $debug = $debug === null ? config('app.debug') : $debug;
         $json = [
@@ -105,7 +105,7 @@ class BusinessException extends RuntimeException implements ExceptionInterface
      * @param string|null $domain
      * @param string|null $locale
      */
-    protected function trans(string $message, array $parameters = [], string $domain = null, string $locale = null): string
+    protected function trans(string $message, array $parameters = [], ?string $domain = null, ?string $locale = null): string
     {
         $args = [];
         foreach ($parameters as $key => $parameter) {

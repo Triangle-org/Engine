@@ -134,6 +134,14 @@ if (!function_exists('env')) {
     }
 }
 
+if (!function_exists('triangle_env')) {
+    /** Resolve an environment value through Triangle's typed parser. */
+    function triangle_env(string $key, mixed $default = null): mixed
+    {
+        return Environment::get($key, $default);
+    }
+}
+
 if (!function_exists('setEnv')) {
     function setEnv(array $values): bool
     {

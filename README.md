@@ -2,7 +2,7 @@
 
 Triangle Engine is the HTTP and application runtime layer used by Triangle Framework projects. It provides request and response objects, configuration and execution context, application bootstrap helpers, and adapters around Localzet Server.
 
-This development source requires **PHP 8.1 or newer** and **Localzet Server compatible with `^7.1`**. It is not a standalone web server: the network listener, event loop, protocol handling, and process lifecycle belong to Localzet Server.
+The published `v9.0.0` release supports **PHP 8.1 or newer** and Localzet Server `^7.1`. Engine is not a standalone web server: Localzet Server provides the listener, event loop, protocol handling, and process lifecycle.
 
 ## Requirements
 
@@ -11,28 +11,17 @@ This development source requires **PHP 8.1 or newer** and **Localzet Server comp
 - Monolog `^3.0` and PSR Container `^1.0` or `^2.0`.
 - Symfony Cache and Translation `~6.4.0`.
 
-The latest published package is `v8.1.11` and requires `localzet/server:^4`. This development source targets Server 7.1. The two versions are not interchangeable:
-
 | Engine version | Server requirement | Status |
 | --- | --- | --- |
-| `v8.1.11` | `^4` | Published on Packagist |
-| Development source | `^7.1` | Server 7 migration; not yet a compatible stable release |
+| `v9.0.0` | `^7.1` | Stable release on Packagist |
+| `v8.1.11` | `^4` | Previous major; incompatible with Server 7 |
 
-Do not install the published `v8.1.11` into an application that uses Server 7.1. Inspect the selected packages before upgrading:
-
-```sh
-composer show triangle/engine
-composer show localzet/server
-```
-
-For the current development source, configure the repository and install its development branch only in a development environment:
+Install the stable release with Composer:
 
 ```sh
-composer config repositories.triangle-engine vcs https://github.com/Triangle-org/Engine
-composer require triangle/engine:dev-main@dev
+composer require triangle/engine:^9.0
+composer show triangle/engine localzet/server
 ```
-
-When the compatible major release is published, use its stable version constraint for production.
 
 ## Main components
 
@@ -55,7 +44,7 @@ Server 7 defines global `response()`, `json()`, and `redirect()` helpers. Their 
 | `triangle_redirect()` | Returns `Triangle\Engine\Response` and strips CR/LF from the location | Use this when Engine's response type is required |
 | `responseJson()` / `responseBlob()` | Build an Engine response | Keep using these helpers |
 
-The unprefixed names resolve to Server's helpers when Server is loaded first. This source guards its optional legacy declarations so Composer autoload does not redeclare those functions. Update direct application calls to `response()`, `json()`, or `redirect()` when they relied on Engine-specific semantics.
+The unprefixed names resolve to Server's helpers when Server is loaded first. This source guards its optional legacy declarations so Composer autoload does not redeclare those functions. Update direct application calls to `response()`, `json()`, or `redirect()` when they relied on Engine-specific semantics. Environment variables should be read with `triangle_env($key, $default)` when typed boolean and numeric values are needed. The generic global `env()` may be supplied by another Composer dependency, such as Illuminate, and can return raw strings instead of Engine's parsed values.
 
 ### Migrating Engine 8 helper calls
 
