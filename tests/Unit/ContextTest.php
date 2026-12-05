@@ -28,6 +28,7 @@ use localzet\Server;
 use localzet\Server\Events\Fiber as FiberEventLoop;
 use localzet\Server\Events\Select;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use Triangle\Engine\Context;
 
 class ContextTest extends TestCase
@@ -77,5 +78,22 @@ class ContextTest extends TestCase
             self::assertSame('first', $first->getReturn(), $eventLoopClass);
             self::assertSame('second', $second->getReturn(), $eventLoopClass);
         }
+    }
+
+    public function testDestroyCleansContextWhenCallbackThrows(): void
+    {
+        Context::set('requestId', 'first');
+        Context::onDestroy(static function (): void {
+            throw new RuntimeException('destroy failed');
+        });
+
+        try {
+            Context::destroy();
+            self::fail('Expected destroy callback exception.');
+        } catch (RuntimeException $exception) {
+            self::assertSame('destroy failed', $exception->getMessage());
+        }
+
+        self::assertFalse(Context::has('requestId'));
     }
 }
