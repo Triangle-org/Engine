@@ -141,13 +141,16 @@ class Context
     public static function destroy(): void
     {
         $obj = static::getObject();
-        if (isset($obj->destroyCallbacks)) {
-            foreach ($obj->destroyCallbacks as $callback) {
-                $callback();
+        try {
+            if (isset($obj->destroyCallbacks)) {
+                foreach ($obj->destroyCallbacks as $callback) {
+                    $callback();
+                }
             }
-        }
-        if ($key = static::getKey()) {
-            unset(static::$objectStorage[$key]);
+        } finally {
+            if ($key = static::getKey()) {
+                unset(static::$objectStorage[$key]);
+            }
         }
     }
 }
