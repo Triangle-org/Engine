@@ -79,6 +79,7 @@ class Plugin
     {
         static::findHelper();
         foreach (array_keys(static::getPsr4($event)) as $namespace) {
+            static::loadInstallerClass($event, $namespace);
             if (defined("\\{$namespace}Install::TRIANGLE_PLUGIN")) {
                 if (is_callable($function = "\\{$namespace}Install::install")) {
                     $function(true);
@@ -91,6 +92,7 @@ class Plugin
     {
         static::findHelper();
         foreach (array_keys(static::getPsr4($event)) as $namespace) {
+            static::loadInstallerClass($event, $namespace);
             if (defined("\\{$namespace}Install::TRIANGLE_PLUGIN")) {
                 if (is_callable($function = "\\{$namespace}Install::update")) {
                     $function();
@@ -105,6 +107,7 @@ class Plugin
     {
         static::findHelper();
         foreach (array_keys(static::getPsr4($event)) as $namespace) {
+            static::loadInstallerClass($event, $namespace);
             if (defined("\\{$namespace}Install::TRIANGLE_PLUGIN")) {
                 if (is_callable($function = "\\{$namespace}Install::uninstall")) {
                     $function();
@@ -126,5 +129,52 @@ class Plugin
         $operation = $event->getOperation();
         $autoload = method_exists($operation, 'getPackage') ? $operation->getPackage()->getAutoload() : $operation->getTargetPackage()->getAutoload();
         return $autoload['psr-4'] ?? [];
+    }
+
+    protected static function loadInstallerClass(mixed $event, string $namespace): void
+    {
+        $class = "\\{$namespace}Install";
+        if (class_exists($class) || !method_exists($event, 'getComposer')) {
+            return;
+        }
+
+        $operation = $event->getOperation();
+        $package = method_exists($operation, 'getPackage') ? $operation->getPackage() : $operation->getTargetPackage();
+        if (!is_object($package) || !method_exists($package, 'getAutoload')) {
+            return;
+        }
+
+        $composer = $event->getComposer();
+        if (!is_object($composer) || !method_exists($composer, 'getInstallationManager')) {
+            return;
+        }
+
+        $installationManager = $composer->getInstallationManager();
+        if (!is_object($installationManager) || !method_exists($installationManager, 'getInstallPath')) {
+            return;
+        }
+
+        $installPath = $installationManager->getInstallPath($package);
+        $root = is_string($installPath) ? realpath($installPath) : false;
+        if ($root === false) {
+            return;
+        }
+
+        $directories = $package->getAutoload()['psr-4'][$namespace] ?? [];
+        foreach (is_array($directories) ? $directories : [$directories] as $directory) {
+            if (!is_string($directory)) {
+                continue;
+            }
+
+            $relativeDirectory = trim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $directory), DIRECTORY_SEPARATOR);
+            $candidate = $root . ($relativeDirectory === '' ? '' : DIRECTORY_SEPARATOR . $relativeDirectory) . DIRECTORY_SEPARATOR . 'Install.php';
+            $file = realpath($candidate);
+            if ($file !== false && str_starts_with($file, $root . DIRECTORY_SEPARATOR)) {
+                require_once $file;
+                if (class_exists($class, false)) {
+                    return;
+                }
+            }
+        }
     }
 }
